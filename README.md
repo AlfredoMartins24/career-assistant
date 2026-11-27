@@ -1,16 +1,76 @@
-# React + Vite
+# Career Assistant AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Description
 
-Currently, two official plugins are available:
+Career Assistant AI is a web application designed to help users improve their resumes, identify their
+strengths and weaknesses, and prepare for job interviews using Artificial Intelligence.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This application is being developed as a project of a Full Stack Developer course.
 
-## React Compiler
+## Planned Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User registration and authentication
+- Resume analysis using Gemini API
+- Strengths and weaknesses analysis
+- Interview preparation
+- Personal analysis history
+- Edit and delete saved analyses
+- Protected routes
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- HTML
+- CSS
+- JavaScript
+- React
+- Vite
+- React Router
+- Firebase Authentication
+- Cloud Firestore
+- Gemini API
+
+## Project Structure
+
+- Components: Reusable React components
+- Pages: Application pages
+- Context: Authentication context
+- Routes: Protected routes
+- Services: External services and APIs
+- Styles: CSS stylesheets
+
+## Installation
+
+Clone the repository:
+
+    git clone https://github.com/USERNAME/career-assistant.git
+
+Navigate to the project directory:
+
+    cd career-assistant
+
+Install dependencies:
+
+    npm install
+
+Start the development server:
+
+    npm run dev
+
+## Development Progress
+
+- [X] Day 1 - Project setup and routing
+- [ ] Day 2 - Firebase and registration
+- [ ] Day 3 - Login and logout
+- [ ] Day 4 - Authentication Context
+- [ ] Day 5 - Gemini API integration
+- [ ] Day 6 - Firestore and history
+- [ ] Day 7 - History details and editing
+- [ ] Day 8 - Security, testing and documentation
+
+## Project Status
+
+Currently under development.
+
+## Author
+
+Alfredo Martins
