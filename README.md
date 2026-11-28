@@ -56,10 +56,63 @@ Start the development server:
 
     npm run dev
 
+## Firebase Configuration
+
+This application uses Firebase Authentication
+for user registration and authentication.
+
+To configure Firebase:
+
+1. Create a project in the Firebase Console.
+2. Register a web application.
+3. Enable Email/Password authentication.
+4. Create a .env.local file in the project root.
+5. Use .env.example as a configuration template.
+6. Fill in the Firebase configuration values.
+7. Restart the Vite development server.
+
+Do not commit the .env.local file.
+
+Firebase web configuration is accessible
+in the browser. Access to private data must
+be controlled through authentication and
+Firestore security rules.
+
+## Implemented Features
+
+- React application with Vite
+- Six application pages
+- React Router navigation
+- Reusable Navbar component
+- Responsive initial design
+- Firebase configuration
+- Email and password registration
+- Registration form validation
+- Firebase error handling
+- Loading and success messages
+
+## Registration Testing
+
+1. Start the application with npm run dev.
+2. Navigate to /register.
+3. Test empty fields.
+4. Test an invalid email address.
+5. Test a short password.
+6. Test different passwords.
+7. Register a valid test account.
+8. Verify the account in Firebase Authentication.
+9. Attempt to register the same email again.
+
+A successful registration automatically
+signs the user in through Firebase.
+
+Login, logout and session-aware navigation
+will be implemented in the following stages.
+
 ## Development Progress
 
 - [X] Day 1 - Project setup and routing
-- [ ] Day 2 - Firebase and registration
+- [X] Day 2 - Firebase and registration
 - [ ] Day 3 - Login and logout
 - [ ] Day 4 - Authentication Context
 - [ ] Day 5 - Gemini API integration
