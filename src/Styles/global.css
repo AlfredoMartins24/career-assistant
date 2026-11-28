@@ -141,6 +141,95 @@ a {
     background-color: #dbeafe;
 }
 
+/* Authentication Pages */
+
+.auth-page {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.auth-page h1 {
+    text-align: center;
+}
+
+.auth-page > p {
+    text-align: center;
+    color: var(--secondary-text);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-color);
+    background-color: var(--white-color);
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+    border-color: var(--primary-color);
+}
+
+.auth-form button {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+/* Feedback messages */
+
+.error-message {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.success-message {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.success-message p {
+    margin-top: 8px;
+}
+
 /* Responsive */
 
 @media (max-width: 900px) {
@@ -165,5 +254,11 @@ a {
 
     .page {
         padding: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-page {
+        margin: 10px auto;
     }
 }
