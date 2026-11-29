@@ -90,6 +90,8 @@ Firestore security rules.
 - Registration form validation
 - Firebase error handling
 - Loading and success messages
+- Automatic navigation after login
+- User logout
 
 ## Registration Testing
 
@@ -109,11 +111,49 @@ signs the user in through Firebase.
 Login, logout and session-aware navigation
 will be implemented in the following stages.
 
+## Authentication
+
+The application uses Firebase Authentication
+to manage user accounts.
+
+The authentication service provides three
+main functions:
+
+- register(email, password)
+- login(email, password)
+- logout()
+
+Users can create an account, sign in with
+their credentials and sign out.
+
+After a successful login, users are
+redirected to the Analyze Resume page.
+
+After logout, users are redirected to
+the Login page.
+
+Global authentication state and protected
+routes will be implemented in the next
+development stage.
+
+## Login and Logout Testing
+
+1. Start the application with npm run dev.
+2. Navigate to /login.
+3. Test empty fields.
+4. Test an invalid email address.
+5. Test incorrect credentials.
+6. Sign in with a registered test account.
+7. Verify the redirect to /analyze.
+8. Click the Logout button.
+9. Verify the redirect to /login.
+10. Confirm that the Firebase session has ended.
+
 ## Development Progress
 
 - [X] Day 1 - Project setup and routing
 - [X] Day 2 - Firebase and registration
-- [ ] Day 3 - Login and logout
+- [X] Day 3 - Login and logout
 - [ ] Day 4 - Authentication Context
 - [ ] Day 5 - Gemini API integration
 - [ ] Day 6 - Firestore and history

@@ -230,6 +230,34 @@ a {
     margin-top: 8px;
 }
 
+/* Logout Button */
+
+.logout-button {
+    background-color: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.logout-button:hover {
+    background-color: rgba(128, 128, 128, 0.15);
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.logout-error {
+    color: #fca5a5;
+    font-size: 14px;
+}
+
 /* Responsive */
 
 @media (max-width: 900px) {
