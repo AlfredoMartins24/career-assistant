@@ -1,6 +1,6 @@
 const prompts = new Map([
     ["Resume Review", "Evaluates clarity, structure, and impact. Suggests improvements."],
-    ["Strenghts and Weaknesses", "Identifies demonstrated competencies and areas for improvement."],
+    ["Strengths and Weaknesses", "Identifies demonstrated competencies and areas for improvement."],
     ["Interview Preparation", "Suggests interview questions based on the resume."]
 ]);
 
