@@ -19,15 +19,15 @@ This application is being developed as a project of a Full Stack Developer cours
 
 ## Technologies
 
-- HTML
-- CSS
-- JavaScript
 - React
 - Vite
+- JavaScript
+- HTML5
+- CSS3
 - React Router
 - Firebase Authentication
-- Cloud Firestore
-- Gemini API
+- DeepSeek API
+- Git and GitHub
 
 ## Project Structure
 
@@ -99,6 +99,14 @@ Firestore security rules.
 - Protected routes for authenticated users
 - Dynamic navigation based on authentication state
 - Authentication loading state
+- AI-powered resume analysis using DeepSeek
+- Resume Review
+- Strengths and Weaknesses analysis
+- Interview Preparation
+- Asynchronous API requests using Fetch
+- Loading states and error handling
+- Dynamic analysis result display
+- Preservation of original analysis input
 
 ## Registration Testing
 
@@ -204,13 +212,84 @@ on the user's authentication state.
 Client-side route protection does not replace
 backend authorization or Firestore security rules.
 
+## DeepSeek API Configuration
+
+The application uses DeepSeek to provide
+AI-powered resume analysis.
+
+Provider: DeepSeek
+
+Model: deepseek-flash
+
+Endpoint:
+https://api.deepseek.com/chat/completions
+
+Create or update the .env.local file in the
+root directory of the project.
+
+Add the following environment variable:
+
+VITE_DEEPSEEK_API_KEY=your_deepseek_api_key_here
+
+Restart the Vite development server after
+updating the environment variables.
+
+The application uses the Fetch API to send
+requests to DeepSeek and display the results.
+
+## Resume Analysis Types
+
+The application supports three analysis types:
+
+### Resume Review
+
+Evaluates resume clarity, structure and impact,
+and suggests improvements.
+
+### Strengths and Weaknesses
+
+Identifies demonstrated skills, strengths and
+areas for improvement.
+
+### Interview Preparation
+
+Generates interview questions based on the
+resume provided by the user.
+
+Analysis results are generated in English.
+
+## API Security
+
+This project uses a client-side DeepSeek API
+integration for educational and local
+demonstration purposes.
+
+Vite exposes VITE_* environment variables
+to the browser.
+
+Although .env.local is excluded from Git,
+the API key is not secret in the client-side
+application and can be inspected through
+browser developer tools.
+
+Firebase Authentication does not prevent
+authenticated users from inspecting the API key.
+
+Only fictional resumes should be used.
+
+A production deployment requires a secure
+backend to store the API key and handle
+authenticated DeepSeek API requests.
+
+Never commit real API keys to GitHub.
+
 ## Development Progress
 
 - [X] Day 1 - Project setup and routing
 - [X] Day 2 - Firebase and registration
 - [X] Day 3 - Login and logout
 - [X] Day 4 - Authentication Context
-- [ ] Day 5 - Gemini API integration
+- [X] Day 5 - Gemini API integration
 - [ ] Day 6 - Firestore and history
 - [ ] Day 7 - History details and editing
 - [ ] Day 8 - Security, testing and documentation
