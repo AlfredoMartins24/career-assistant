@@ -92,6 +92,13 @@ Firestore security rules.
 - Loading and success messages
 - Automatic navigation after login
 - User logout
+- Global authentication state with React Context API
+- Custom authentication hook
+- Firebase authentication state listener
+- Persistent user sessions
+- Protected routes for authenticated users
+- Dynamic navigation based on authentication state
+- Authentication loading state
 
 ## Registration Testing
 
@@ -149,12 +156,60 @@ development stage.
 9. Verify the redirect to /login.
 10. Confirm that the Firebase session has ended.
 
+## Authentication Context
+
+The application uses React Context API to manage
+global authentication state.
+
+The authentication context is organized into
+three main files:
+
+- AuthContext.js
+- AuthProvider.jsx
+- useAuth.js
+
+The AuthProvider uses Firebase's onAuthStateChanged
+listener to monitor authentication changes.
+
+The useAuth custom hook provides access to the
+authenticated user and authentication loading state.
+
+Firebase Authentication manages session persistence,
+allowing users to remain authenticated after refreshing
+the application.
+
+## Protected Routes
+
+The application uses a ProtectedRoute component
+to control access to private pages.
+
+Public routes:
+
+- /
+- /login
+- /register
+
+Protected routes:
+
+- /analyze
+- /history
+- /history/:id
+
+Unauthenticated users attempting to access a
+protected route are redirected to the Login page.
+
+The navigation bar updates automatically based
+on the user's authentication state.
+
+Client-side route protection does not replace
+backend authorization or Firestore security rules.
+
 ## Development Progress
 
 - [X] Day 1 - Project setup and routing
 - [X] Day 2 - Firebase and registration
 - [X] Day 3 - Login and logout
-- [ ] Day 4 - Authentication Context
+- [X] Day 4 - Authentication Context
 - [ ] Day 5 - Gemini API integration
 - [ ] Day 6 - Firestore and history
 - [ ] Day 7 - History details and editing
