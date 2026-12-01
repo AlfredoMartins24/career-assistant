@@ -39,7 +39,7 @@ function Navbar() {
                     <NavLink to="/" end>Home</NavLink>
 
                     {loading ? (
-                        <span role="status">Checking authentication...</span>
+                        <span role="status" className="navbar-loading">Checking authentication...</span>
                     ) : user ? (
                         <>
                             <NavLink to="/analyze">Analyze Resume</NavLink>
