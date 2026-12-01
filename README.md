@@ -117,6 +117,14 @@ Firestore security rules.
 - Empty history state
 - Firestore security rules
 - Duplicate save prevention
+- Individual analysis details page
+- Dynamic history routes using document IDs
+- Original resume and AI analysis visualization
+- Editing saved analysis titles
+- Title validation and character limit
+- Persistent title updates using Cloud Firestore
+- Handling of missing or inaccessible documents
+- Owner-only document updates
 
 ## Registration Testing
 
@@ -331,6 +339,25 @@ These rules must be published in the Firebase Console.
 Only fictional resumes should be used during
 development and demonstration.
 
+## History Management
+
+The application supports complete CRUD operations
+for saved resume analyses.
+
+- Create: Save an AI-generated analysis.
+- Read: View the user's history and individual analyses.
+- Update: Edit the title of a saved analysis.
+- Delete: Remove an analysis with confirmation.
+
+Only authenticated users can access their own
+history records.
+
+Title updates preserve the original resume,
+AI analysis, analysis type, owner and creation date.
+
+Firestore security rules restrict updates
+to the title field.
+
 ## Development Progress
 
 - [X] Day 1 - Project setup and routing
@@ -339,7 +366,7 @@ development and demonstration.
 - [X] Day 4 - Authentication Context
 - [X] Day 5 - Gemini API integration
 - [X] Day 6 - Firestore and history
-- [ ] Day 7 - History details and editing
+- [X] Day 7 - History details and editing
 - [ ] Day 8 - Security, testing and documentation
 
 ## Project Status
