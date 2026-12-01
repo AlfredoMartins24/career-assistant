@@ -1,378 +1,216 @@
 # Career Assistant AI
 
-## Project Description
+Career Assistant AI is a React web application designed
+to provide AI-powered resume analysis and career feedback.
 
-Career Assistant AI is a web application designed to help users improve their resumes, identify their
-strengths and weaknesses, and prepare for job interviews using Artificial Intelligence.
+The project was developed as part of a Full Stack
+Developer course.
 
-This application is being developed as a project of a Full Stack Developer course.
-
-## Planned Features
+## Features
 
 - User registration and authentication
-- Resume analysis using Gemini API
-- Strengths and weaknesses analysis
-- Interview preparation
+- Persistent authentication sessions
+- Protected private routes
+- AI-powered resume analysis
+- Three different analysis types
+- Markdown-formatted AI responses
+- Manual saving of analysis results
 - Personal analysis history
-- Edit and delete saved analyses
-- Protected routes
+- Analysis details
+- Title editing
+- Analysis deletion
+- Reusable loading and error components
+- Responsive user interface
+- User-based Firestore access control
 
 ## Technologies
 
 - React
-- Vite
 - JavaScript
-- HTML5
-- CSS3
+- HTML
+- CSS
+- Vite
 - React Router
+- React Markdown
 - Firebase Authentication
 - Cloud Firestore
 - DeepSeek API
 - Git and GitHub
 
-## Project Structure
-
-- Components: Reusable React components
-- Pages: Application pages
-- Context: Authentication context
-- Routes: Protected routes
-- Services: External services and APIs
-- Styles: CSS stylesheets
-
-## Installation
-
-Clone the repository:
-
-    git clone https://github.com/USERNAME/career-assistant.git
-
-Navigate to the project directory:
-
-    cd career-assistant
-
-Install dependencies:
-
-    npm install
-
-Start the development server:
-
-    npm run dev
-
-## Firebase Configuration
-
-This application uses Firebase Authentication
-for user registration and authentication.
-
-To configure Firebase:
-
-1. Create a project in the Firebase Console.
-2. Register a web application.
-3. Enable Email/Password authentication.
-4. Create a .env.local file in the project root.
-5. Use .env.example as a configuration template.
-6. Fill in the Firebase configuration values.
-7. Restart the Vite development server.
-
-Do not commit the .env.local file.
-
-Firebase web configuration is accessible
-in the browser. Access to private data must
-be controlled through authentication and
-Firestore security rules.
-
-## Implemented Features
-
-- React application with Vite
-- Six application pages
-- React Router navigation
-- Reusable Navbar component
-- Responsive initial design
-- Firebase configuration
-- Email and password registration
-- Registration form validation
-- Firebase error handling
-- Loading and success messages
-- Automatic navigation after login
-- User logout
-- Global authentication state with React Context API
-- Custom authentication hook
-- Firebase authentication state listener
-- Persistent user sessions
-- Protected routes for authenticated users
-- Dynamic navigation based on authentication state
-- Authentication loading state
-- AI-powered resume analysis using DeepSeek
-- Resume Review
-- Strengths and Weaknesses analysis
-- Interview Preparation
-- Asynchronous API requests using Fetch
-- Loading states and error handling
-- Dynamic analysis result display
-- Preservation of original analysis input
-- Manual saving of AI-generated resume analyses
-- Persistent analysis history using Cloud Firestore
-- User-specific history records
-- Automatic analysis titles
-- History sorted by creation date
-- Analysis deletion with confirmation
-- Empty history state
-- Firestore security rules
-- Duplicate save prevention
-- Individual analysis details page
-- Dynamic history routes using document IDs
-- Original resume and AI analysis visualization
-- Editing saved analysis titles
-- Title validation and character limit
-- Persistent title updates using Cloud Firestore
-- Handling of missing or inaccessible documents
-- Owner-only document updates
-
-## Registration Testing
-
-1. Start the application with npm run dev.
-2. Navigate to /register.
-3. Test empty fields.
-4. Test an invalid email address.
-5. Test a short password.
-6. Test different passwords.
-7. Register a valid test account.
-8. Verify the account in Firebase Authentication.
-9. Attempt to register the same email again.
-
-A successful registration automatically
-signs the user in through Firebase.
-
-Login, logout and session-aware navigation
-will be implemented in the following stages.
-
-## Authentication
-
-The application uses Firebase Authentication
-to manage user accounts.
-
-The authentication service provides three
-main functions:
-
-- register(email, password)
-- login(email, password)
-- logout()
-
-Users can create an account, sign in with
-their credentials and sign out.
-
-After a successful login, users are
-redirected to the Analyze Resume page.
-
-After logout, users are redirected to
-the Login page.
-
-Global authentication state and protected
-routes will be implemented in the next
-development stage.
-
-## Login and Logout Testing
-
-1. Start the application with npm run dev.
-2. Navigate to /login.
-3. Test empty fields.
-4. Test an invalid email address.
-5. Test incorrect credentials.
-6. Sign in with a registered test account.
-7. Verify the redirect to /analyze.
-8. Click the Logout button.
-9. Verify the redirect to /login.
-10. Confirm that the Firebase session has ended.
-
-## Authentication Context
-
-The application uses React Context API to manage
-global authentication state.
-
-The authentication context is organized into
-three main files:
-
-- AuthContext.js
-- AuthProvider.jsx
-- useAuth.js
-
-The AuthProvider uses Firebase's onAuthStateChanged
-listener to monitor authentication changes.
-
-The useAuth custom hook provides access to the
-authenticated user and authentication loading state.
-
-Firebase Authentication manages session persistence,
-allowing users to remain authenticated after refreshing
-the application.
-
-## Protected Routes
-
-The application uses a ProtectedRoute component
-to control access to private pages.
-
-Public routes:
-
-- /
-- /login
-- /register
-
-Protected routes:
-
-- /analyze
-- /history
-- /history/:id
-
-Unauthenticated users attempting to access a
-protected route are redirected to the Login page.
-
-The navigation bar updates automatically based
-on the user's authentication state.
-
-Client-side route protection does not replace
-backend authorization or Firestore security rules.
-
-## DeepSeek API Configuration
-
-The application uses DeepSeek to provide
-AI-powered resume analysis.
-
-Provider: DeepSeek
-
-Model: deepseek-flash
-
-Endpoint:
-https://api.deepseek.com/chat/completions
-
-Create or update the .env.local file in the
-root directory of the project.
-
-Add the following environment variable:
-
-VITE_DEEPSEEK_API_KEY=your_deepseek_api_key_here
-
-Restart the Vite development server after
-updating the environment variables.
-
-The application uses the Fetch API to send
-requests to DeepSeek and display the results.
-
-## Resume Analysis Types
-
-The application supports three analysis types:
+## Analysis Types
 
 ### Resume Review
 
-Evaluates resume clarity, structure and impact,
-and suggests improvements.
+Evaluates the clarity, structure and impact of a resume
+and provides improvement suggestions.
 
 ### Strengths and Weaknesses
 
-Identifies demonstrated skills, strengths and
-areas for improvement.
+Identifies demonstrated competencies and areas
+for improvement.
 
 ### Interview Preparation
 
-Generates interview questions based on the
-resume provided by the user.
+Generates interview questions based on the resume.
 
-Analysis results are generated in English.
+## Installation
 
-## API Security
+### Requirements
 
-This project uses a client-side DeepSeek API
-integration for educational and local
-demonstration purposes.
+- Node.js
+- npm
+- Git
+- Firebase project
+- DeepSeek API key
 
-Vite exposes VITE_* environment variables
-to the browser.
+### Clone the repository
 
-Although .env.local is excluded from Git,
-the API key is not secret in the client-side
-application and can be inspected through
-browser developer tools.
+```bash
+git clone https://github.com/AlfredoMartins24/career-assistant.git
+cd CareerAssistant
+```
 
-Firebase Authentication does not prevent
-authenticated users from inspecting the API key.
+### Install dependencies
 
-Only fictional resumes should be used.
+```bash
+npm ci
+```
 
-A production deployment requires a secure
-backend to store the API key and handle
-authenticated DeepSeek API requests.
+### Environment variables
 
-Never commit real API keys to GitHub.
+Create a `.env.local` file based on `.env.example`.
 
-## Firestore Database
+Configure the following variables:
 
-The application uses Cloud Firestore to store
-resume analyses manually saved by authenticated users.
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_DEEPSEEK_API_KEY=
+```
 
-Collection: history
+### Firebase configuration
 
-Each document contains:
+1. Create a Firebase project.
+2. Enable Email/Password authentication.
+3. Create a Cloud Firestore database.
+4. Configure the web application credentials.
+5. Publish the Firestore security rules.
 
-- uid: authenticated user's unique identifier
-- title: analysis title
-- analysisType: selected analysis type
-- resumeText: original resume text
-- analysis: AI-generated response
-- createdAt: server-generated timestamp
+### Run the application
 
-Document IDs are automatically generated by Firestore.
+```bash
+npm run dev
+```
 
-## Firestore Security
+Open the local address displayed in the terminal.
 
-History records are associated with the authenticated
-user through their Firebase UID.
+## Application Routes
 
-History queries filter documents by the current
-user's UID.
+| Route | Access |
+| --- | --- |
+| / | Public |
+| /login | Public |
+| /register | Public |
+| /analyze | Private |
+| /history | Private |
+| /history/:id | Private |
 
-Firestore security rules prevent users from reading,
-creating, updating or deleting records belonging
-to other users.
+## Database Structure
 
-The firestore.rules file contains the security rules
-used by the project.
+The application uses a Firestore collection named `history`.
 
-These rules must be published in the Firebase Console.
+Each analysis contains:
 
-Only fictional resumes should be used during
-development and demonstration.
+- uid
+- title
+- analysisType
+- resumeText
+- analysis
+- createdAt
 
-## History Management
+Users can only access their own analysis documents.
 
-The application supports complete CRUD operations
-for saved resume analyses.
+## AI Integration
 
-- Create: Save an AI-generated analysis.
-- Read: View the user's history and individual analyses.
-- Update: Edit the title of a saved analysis.
-- Delete: Remove an analysis with confirmation.
+The application integrates the DeepSeek API using
+the deepseek-flash model.
 
-Only authenticated users can access their own
-history records.
+AI requests are managed by the deepseekService.js file.
 
-Title updates preserve the original resume,
-AI analysis, analysis type, owner and creation date.
+The original resume and generated analysis are stored
+only when the user explicitly selects Save Analysis.
 
-Firestore security rules restrict updates
-to the title field.
+## Project Structure
 
-## Development Progress
+- Components: reusable React components
+- Context: authentication context and provider
+- Pages: application pages
+- Routes: private route protection
+- Services: Firebase, authentication, AI and database logic
+- styles: application styling
 
-- [X] Day 1 - Project setup and routing
-- [X] Day 2 - Firebase and registration
-- [X] Day 3 - Login and logout
-- [X] Day 4 - Authentication Context
-- [X] Day 5 - Gemini API integration
-- [X] Day 6 - Firestore and history
-- [X] Day 7 - History details and editing
-- [ ] Day 8 - Security, testing and documentation
+## Security
 
-## Project Status
+The application implements:
 
-Currently under development.
+- Firebase Authentication
+- Protected routes
+- User-specific Firestore queries
+- Ownership-based Firestore security rules
+- Environment variable configuration
+
+This project is intended for educational and local use.
+
+The current implementation uses the DeepSeek API directly
+from the frontend. Vite environment variables are not
+private in a deployed client-side application.
+
+A production version should use a secure backend
+to protect the AI API key.
+
+Only fictional resumes should be submitted.
+
+## Available Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+## Testing
+
+The application should be manually tested for:
+
+- User registration
+- Login and logout
+- Protected routes
+- AI analysis generation
+- Analysis saving
+- History retrieval
+- Title editing
+- Analysis deletion
+- User data isolation
+- Responsive design
+
+## Development Timeline
+
+- Day 1: Project setup and application structure
+- Day 2: Authentication interfaces and validation
+- Day 3: Firebase Authentication
+- Day 4: Resume analysis interface
+- Day 5: DeepSeek API integration
+- Day 6: Firestore and analysis history
+- Day 7: Analysis details and title editing
+- Day 8: Security, improvements, testing and documentation
 
 ## Author
 
 Alfredo Martins
+
+Developed as a Full Stack Developer course project.
