@@ -1,40 +1,46 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
-import { logout } from "../Services/authService";
-import useAuth from "../Context/useAuth";
+import useAuth from "../Context/useAuth.js";
+import ErrorMessage from "./ErrorMessage.jsx";
 
 function Navbar() {
+    const { user, loading, logout } = useAuth();
+
     const navigate = useNavigate();
 
-    const { user, loading } = useAuth();
-
-    const [logoutLoading, setLogoutLoading] = useState(false);
-    const [logoutError, setLogoutError] = useState("");
+    const [error, setError] = useState("");
+    const [loggingOut, setLoggingOut] = useState(false);
 
     async function handleLogout() {
-        setLogoutError("");
+        if (loggingOut) return;
+
+        setError("");
+        setLoggingOut(true);
 
         try {
-            setLogoutLoading(true);
             await logout();
             navigate("/login", { replace: true });
         } catch {
-            setLogoutError("Logout failed. Please try again.");
+            setError("Unable to log out. Please try again.");
         } finally {
-            setLogoutLoading(false);
+            setLoggingOut(false);
         }
     }
 
     return (
-        <nav className="navbar">
-            <Link to="/" className="navbar-brand">Career Assistant AI</Link>
+        <>
+            <nav className="navbar">
 
-            <div className="navbar-links">
-                <NavLink to="/" end>Home</NavLink>
+                <Link to="/" className="navbar-brand">Career Assistant AI</Link>
 
-                {!loading && (
-                    user ? (
+                <div className="navbar-links">
+
+                    <NavLink to="/" end>Home</NavLink>
+
+                    {loading ? (
+                        <span role="status">Checking authentication...</span>
+                    ) : user ? (
                         <>
                             <NavLink to="/analyze">Analyze Resume</NavLink>
 
@@ -44,10 +50,10 @@ function Navbar() {
                                 type="button"
                                 className="logout-button"
                                 onClick={handleLogout}
-                                disabled={logoutLoading}
+                                disabled={loggingOut}
                             >
-                                {logoutLoading
-                                    ? "Signing out..."
+                                {loggingOut
+                                    ? "Logging out..."
                                     : "Logout"}
                             </button>
                         </>
@@ -57,14 +63,12 @@ function Navbar() {
 
                             <NavLink to="/register">Register</NavLink>
                         </>
-                    )
-                )}
-            </div>
+                    )}
+                </div>
+            </nav>
 
-            {logoutError && (
-                <p className="logout-error" role="alert">{logoutError}</p>
-            )}
-        </nav>
+            <ErrorMessage message={error} />
+        </>
     );
 }
 

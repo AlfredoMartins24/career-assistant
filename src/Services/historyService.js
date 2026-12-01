@@ -1,4 +1,15 @@
-import { collection, addDoc, getDocs, getDoc, query, where, doc, updateDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
+import {
+    collection,
+    addDoc,
+    getDocs,
+    getDoc,
+    query,
+    where,
+    doc,
+    updateDoc,
+    deleteDoc,
+    serverTimestamp
+} from "firebase/firestore";
 
 import { db } from "./firebase";
 
@@ -22,7 +33,10 @@ export async function addHistoryItem(uid, result) {
         createdAt: serverTimestamp()
     };
 
-    const docRef = await addDoc(historyCollection, historyItem);
+    const docRef = await addDoc(
+        historyCollection,
+        historyItem
+    );
 
     return docRef.id;
 }
@@ -32,15 +46,21 @@ export async function getHistoryItemsByUser(uid) {
         throw new Error("You must be logged in.");
     }
 
-    const historyQuery = query(historyCollection, where("uid", "==", uid));
+    const historyQuery = query(
+        historyCollection,
+        where("uid", "==", uid)
+    );
 
     const snapshot = await getDocs(historyQuery);
 
-    const items = snapshot.docs.map((document) => ({...document.data(), id: document.id}));
-    
+    const items = snapshot.docs.map((document) => ({
+        ...document.data(),
+        id: document.id
+    }));
+
     return items.sort((a, b) => {
         const dateA = a.createdAt?.toMillis() ?? 0;
-        const dateB = b.createdAt?.toMillus() ?? 0;
+        const dateB = b.createdAt?.toMillis() ?? 0;
 
         return dateB - dateA;
     });
@@ -75,8 +95,10 @@ export async function updateHistoryItem(id, title) {
 
     const cleanTitle = title.trim();
 
-    if (cleanTitle.lenght > 100) {
-        throw new Error("The title cannot exceed 100 characters.");
+    if (cleanTitle.length > 100) {
+        throw new Error(
+            "The title cannot exceed 100 characters."
+        );
     }
 
     const docRef = doc(db, "history", id);

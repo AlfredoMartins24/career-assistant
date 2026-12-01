@@ -1,12 +1,13 @@
 import { Navigate } from "react-router-dom";
 import useAuth from "../Context/useAuth";
+import Loader from "../Components/Loader";
 
 function ProtectedRoute({ children }) {
     const { user, loading } = useAuth();
 
     if (loading) {
         return (
-            <div className="loading-page" role="status">Checking authentication...</div>
+            <Loader message="Checking authentication..." />
         );
     }
 

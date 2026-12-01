@@ -1,45 +1,58 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
-import { useEffect, useState } from "react";
 import useAuth from "../Context/useAuth.js";
-import HistoryList from "../Components/HistoryList";
 
-import { getHistoryItemsByUser, deleteHistoryItem } from "../Services/historyService";
+import {
+    getHistoryItemsByUser,
+    deleteHistoryItem
+} from "../Services/historyService.js";
+
+import HistoryList from "../Components/HistoryList.jsx";
+import Loader from "../Components/Loader.jsx";
+import ErrorMessage from "../Components/ErrorMessage.jsx";
 
 function HistoryPage() {
     const { user } = useAuth();
-    const uid = user?.uid;
 
-    const [items, setItems] = useState([]);
+    const [history, setHistory] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
     const [deletingId, setDeletingId] = useState(null);
+    const [deleteError, setDeleteError] = useState("");
+    const [success, setSuccess] = useState("");
 
     useEffect(() => {
         let active = true;
 
         async function loadHistory() {
-            if (!uid) {
-                if (active) {
-                    setItems([]);
-                    setLoading(false);
-                }
+            setHistory([]);
+            setError("");
+            setDeleteError("");
+            setSuccess("");
+
+            if (!user) {
+                setLoading(false);
                 return;
             }
 
-            setLoading(true);
-            setError("");
-            setItems([]);
-
             try {
-                const history = await getHistoryItemsByUser(uid);
+                setLoading(true);
+
+                const items = await getHistoryItemsByUser(
+                    user.uid
+                );
 
                 if (active) {
-                    setItems(history);
+                    setHistory(items);
                 }
 
-            } catch (err) {
+            } catch {
                 if (active) {
-                    setError(err.message);
+                    setError(
+                        "Unable to load your history. Please try again."
+                    );
                 }
 
             } finally {
@@ -55,10 +68,10 @@ function HistoryPage() {
             active = false;
         };
 
-    }, [uid]);
+    }, [user]);
 
     async function handleDelete(id) {
-        if (deletingId !== null) return;
+        if (deletingId || !user) return;
 
         const confirmed = window.confirm(
             "Are you sure you want to delete this analysis?"
@@ -66,18 +79,26 @@ function HistoryPage() {
 
         if (!confirmed) return;
 
-        setDeletingId(id);
-        setError("");
+        setDeleteError("");
+        setSuccess("");
 
         try {
+            setDeletingId(id);
+
             await deleteHistoryItem(id);
 
-            setItems((previousItems) =>
-                previousItems.filter((item) => item.id !== id)
+            setHistory((previousHistory) =>
+                previousHistory.filter(
+                    (item) => item.id !== id
+                )
             );
 
-        } catch (err) {
-            setError(err.message);
+            setSuccess("Analysis deleted successfully!");
+
+        } catch {
+            setDeleteError(
+                "Unable to delete this analysis. Please try again."
+            );
 
         } finally {
             setDeletingId(null);
@@ -86,29 +107,74 @@ function HistoryPage() {
 
     return (
         <section className="history-page">
+
             <h1>Analysis History</h1>
 
             <p className="history-description">
-                View and manage your saved analyses.
+                View and manage your saved resume analyses.
             </p>
 
-            {error && (
-                <div className="history-error" role="alert">
-                    {error}
+            <ErrorMessage message={error} />
+
+            <ErrorMessage message={deleteError} />
+
+            {success && (
+                <div
+                    className="success-message"
+                    role="status"
+                >
+                    {success}
                 </div>
             )}
 
-            {loading ? (
-                <p className="history-loading" role="status">
-                    Loading history...
+            {loading && (
+                <Loader message="Loading your history..." />
+            )}
+
+            {!loading && !error && !user && (
+                <p>
+                    You must be logged in.{" "}
+                    <Link to="/login">Login</Link>
                 </p>
-            ) : (
+            )}
+
+            {!loading && !error && user &&
+                history.length === 0 && (
+
+                <div className="history-empty">
+
+                    <h2>No analyses yet</h2>
+
+                    <p>
+                        You have not saved any resume analyses.
+                    </p>
+
+                    <Link
+                        to="/analyze"
+                        className="btn btn-primary"
+                    >
+                        Analyze Resume
+                    </Link>
+
+                </div>
+
+            )}
+
+            {!loading && !error && user &&
+                history.length > 0 && (
+
                 <HistoryList
-                    items={items}
+                    items={history}
                     onDelete={handleDelete}
                     deletingId={deletingId}
                 />
+
             )}
+
+            {deletingId && (
+                <Loader message="Deleting analysis..." />
+            )}
+
         </section>
     );
 }

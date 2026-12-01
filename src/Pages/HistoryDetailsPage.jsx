@@ -1,58 +1,78 @@
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
 
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import useAuth from "../Context/useAuth.js";
 
 import {
     getHistoryItemById,
     updateHistoryItem
-} from "../services/historyService.js";
+} from "../Services/historyService.js";
+
+import Loader from "../Components/Loader.jsx";
+import ErrorMessage from "../Components/ErrorMessage.jsx";
 
 function HistoryDetailsPage() {
     const { id } = useParams();
+    const { user } = useAuth();
 
-    // Document states
     const [item, setItem] = useState(null);
+    const [title, setTitle] = useState("");
+    const [editing, setEditing] = useState(false);
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Editing states
-    const [title, setTitle] = useState("");
-    const [editing, setEditing] = useState(false);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState("");
     const [success, setSuccess] = useState("");
 
-    // Load analysis from Firestore
     useEffect(() => {
         let active = true;
 
-        async function loadHistoryItem() {
-            setLoading(true);
-            setError("");
+        async function loadAnalysis() {
             setItem(null);
+            setTitle("");
             setEditing(false);
-            setSaving(false);
+            setError("");
             setSaveError("");
             setSuccess("");
 
-            try {
-                const historyItem =
-                    await getHistoryItemById(id);
+            if (!user) {
+                setError("You must be logged in.");
+                setLoading(false);
+                return;
+            }
 
-                if (active) {
-                    setItem(historyItem);
-                    setTitle(historyItem.title);
+            try {
+                setLoading(true);
+
+                const data = await getHistoryItemById(id);
+
+                if (!active) return;
+
+                if (data.uid !== user.uid) {
+                    setError(
+                        "You do not have permission to view this analysis."
+                    );
+                    return;
                 }
+
+                setItem(data);
+                setTitle(data.title || "");
 
             } catch (err) {
                 if (active) {
                     if (err.code === "permission-denied") {
                         setError(
-                            "Analysis not found or access denied."
+                            "You do not have permission to view this analysis."
                         );
+                    } else if (
+                        err.message === "Analysis not found."
+                    ) {
+                        setError("Analysis not found.");
                     } else {
                         setError(
-                            err.message || "Unable to load analysis."
+                            "Unable to load this analysis. Please try again."
                         );
                     }
                 }
@@ -64,55 +84,70 @@ function HistoryDetailsPage() {
             }
         }
 
-        loadHistoryItem();
+        loadAnalysis();
 
         return () => {
             active = false;
         };
 
-    }, [id]);
+    }, [id, user]);
 
-    // Start editing
     function handleEdit() {
-        setTitle(item.title);
-        setEditing(true);
+        if (!item || saving) return;
+
+        setTitle(item.title || "");
         setSaveError("");
         setSuccess("");
+        setEditing(true);
     }
 
-    // Cancel editing
     function handleCancel() {
-        setTitle(item.title);
-        setEditing(false);
+        if (saving) return;
+
+        setTitle(item.title || "");
         setSaveError("");
+        setEditing(false);
     }
 
-    // Save updated title
-    async function handleSave(event) {
+    async function handleUpdate(event) {
         event.preventDefault();
 
-        if (saving || !item) return;
+        if (saving || !item || !user) return;
 
         setSaveError("");
         setSuccess("");
 
-        if (!title.trim()) {
+        if (item.uid !== user.uid) {
+            setSaveError("Permission denied.");
+            return;
+        }
+
+        const cleanTitle = title.trim();
+
+        if (!cleanTitle) {
             setSaveError("Please enter a title.");
             return;
         }
 
-        if (title.trim().length > 100) {
+        if (cleanTitle.length > 100) {
             setSaveError(
                 "The title cannot exceed 100 characters."
             );
             return;
         }
 
-        setSaving(true);
+        if (cleanTitle === item.title) {
+            setSaveError("No changes to save.");
+            return;
+        }
 
         try {
-            const updatedTitle =
-                await updateHistoryItem(id, title);
+            setSaving(true);
+
+            const updatedTitle = await updateHistoryItem(
+                id,
+                cleanTitle
+            );
 
             setItem((previousItem) => ({
                 ...previousItem,
@@ -121,51 +156,17 @@ function HistoryDetailsPage() {
 
             setTitle(updatedTitle);
             setEditing(false);
-            setSuccess("Title updated successfully!");
+            setSuccess("Analysis updated successfully!");
 
-        } catch (err) {
+        } catch {
             setSaveError(
-                err.message || "Unable to update title."
+                "Unable to update this analysis. Please try again."
             );
 
         } finally {
             setSaving(false);
         }
     }
-
-    // Loading state
-    if (loading) {
-        return (
-            <section className="details-page">
-                <p className="details-loading" role="status">
-                    Loading analysis...
-                </p>
-            </section>
-        );
-    }
-
-    // Error state
-    if (error || !item) {
-        return (
-            <section className="details-page">
-                <div className="details-error" role="alert">
-                    {error || "Analysis not found."}
-                </div>
-
-                <Link
-                    to="/history"
-                    className="details-back-link"
-                >
-                    Back to History
-                </Link>
-            </section>
-        );
-    }
-
-    // Format creation date
-    const formattedDate = item.createdAt
-        ? item.createdAt.toDate().toLocaleString("pt-PT")
-        : "Date unavailable";
 
     return (
         <section className="details-page">
@@ -174,135 +175,158 @@ function HistoryDetailsPage() {
                 to="/history"
                 className="details-back-link"
             >
-                &larr; Back to History
+                Back to History
             </Link>
 
             <div className="details-card">
 
                 <h1>Analysis Details</h1>
 
-                <div className="details-title-section">
+                <ErrorMessage message={error} />
 
-                    <h2>Title</h2>
+                {loading && (
+                    <Loader message="Loading analysis details..." />
+                )}
 
-                    {editing ? (
-                        <form
-                            className="details-edit-form"
-                            onSubmit={handleSave}
-                            noValidate
-                        >
-                            <label htmlFor="analysisTitle">
-                                Analysis Title
-                            </label>
+                {!loading && !error && item &&
+                    user && item.uid === user.uid && (
 
-                            <input
-                                id="analysisTitle"
-                                name="analysisTitle"
-                                type="text"
-                                value={title}
-                                maxLength={100}
-                                onChange={(event) =>
-                                    setTitle(event.target.value)
-                                }
-                                disabled={saving}
-                            />
+                    <>
 
-                            <small className="details-character-count">
-                                {title.length}/100 characters
-                            </small>
+                        <div className="details-title-section">
 
-                            {saveError && (
-                                <div
-                                    className="details-error"
-                                    role="alert"
+                            <h2>Title</h2>
+
+                            {!editing ? (
+
+                                <div className="details-title-row">
+
+                                    <h3>{item.title}</h3>
+
+                                    <button
+                                        type="button"
+                                        className="details-edit-button"
+                                        onClick={handleEdit}
+                                    >
+                                        Edit Title
+                                    </button>
+
+                                </div>
+
+                            ) : (
+
+                                <form
+                                    className="details-edit-form"
+                                    onSubmit={handleUpdate}
+                                    noValidate
                                 >
-                                    {saveError}
+
+                                    <label htmlFor="title">
+                                        Edit Title
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="title"
+                                        name="title"
+                                        value={title}
+                                        onChange={(event) =>
+                                            setTitle(event.target.value)
+                                        }
+                                        maxLength={100}
+                                        disabled={saving}
+                                        required
+                                    />
+
+                                    <p className="details-character-count">
+                                        {title.length}/100 characters
+                                    </p>
+
+                                    <ErrorMessage message={saveError} />
+
+                                    <div className="details-actions">
+
+                                        <button
+                                            type="submit"
+                                            className="details-save-button"
+                                            disabled={saving}
+                                        >
+                                            {saving
+                                                ? "Saving..."
+                                                : "Save Changes"}
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            className="details-cancel-button"
+                                            onClick={handleCancel}
+                                            disabled={saving}
+                                        >
+                                            Cancel
+                                        </button>
+
+                                    </div>
+
+                                    {saving && (
+                                        <Loader message="Saving your changes..." />
+                                    )}
+
+                                </form>
+
+                            )}
+
+                            {success && (
+                                <div
+                                    className="details-success"
+                                    role="status"
+                                >
+                                    {success}
                                 </div>
                             )}
 
-                            <div className="details-actions">
+                        </div>
 
-                                <button
-                                    type="submit"
-                                    className="details-save-button"
-                                    disabled={saving}
-                                >
-                                    {saving
-                                        ? "Saving..."
-                                        : "Save Changes"}
-                                </button>
+                        <div className="details-metadata">
 
-                                <button
-                                    type="button"
-                                    className="details-cancel-button"
-                                    onClick={handleCancel}
-                                    disabled={saving}
-                                >
-                                    Cancel
-                                </button>
+                            <p>
+                                <strong>Analysis Type:</strong>{" "}
+                                {item.analysisType}
+                            </p>
 
+                            <p>
+                                <strong>Created at:</strong>{" "}
+                                {item.createdAt?.toDate
+                                    ? item.createdAt
+                                        .toDate()
+                                        .toLocaleString()
+                                    : "Not available"}
+                            </p>
+
+                        </div>
+
+                        <div className="details-section">
+
+                            <h2>Original Resume</h2>
+
+                            <div className="details-content">
+                                {item.resumeText}
                             </div>
-                        </form>
-                    ) : (
-                        <div className="details-title-row">
-
-                            <h3>{item.title}</h3>
-
-                            <button
-                                type="button"
-                                className="details-edit-button"
-                                onClick={handleEdit}
-                            >
-                                Edit Title
-                            </button>
 
                         </div>
-                    )}
 
-                    {success && (
-                        <div
-                            className="details-success"
-                            role="status"
-                        >
-                            {success}
+                        <div className="details-section">
+
+                            <h2>Analysis Result</h2>
+
+                            <div className="details-content">
+                                {item.analysis}
+                            </div>
+
                         </div>
-                    )}
 
-                </div>
+                    </>
 
-                <div className="details-metadata">
-
-                    <p>
-                        <strong>Analysis Type: </strong>
-                        {item.analysisType}
-                    </p>
-
-                    <p>
-                        <strong>Created: </strong>
-                        {formattedDate}
-                    </p>
-
-                </div>
-
-                <div className="details-section">
-
-                    <h2>Original Resume</h2>
-
-                    <div className="details-content">
-                        {item.resumeText}
-                    </div>
-
-                </div>
-
-                <div className="details-section">
-
-                    <h2>AI Analysis</h2>
-
-                    <div className="details-content">
-                        {item.analysis}
-                    </div>
-
-                </div>
+                )}
 
             </div>
 

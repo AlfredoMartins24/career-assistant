@@ -1,29 +1,34 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../Services/authService";
+
+import useAuth from "../Context/useAuth.js";
+import Loader from "../Components/Loader.jsx";
+import ErrorMessage from "../Components/ErrorMessage.jsx";
 
 function LoginPage() {
+    const navigate = useNavigate();
+    const { login } = useAuth();
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const navigate = useNavigate();
-
-    async function handleSubmit(event) {
+    async function handleLogin(event) {
         event.preventDefault();
+
+        if (loading) return;
 
         setError("");
 
-        const cleanEmail = email.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!cleanEmail || !password) {
+        if (!email.trim() || !password) {
             setError("Please fill in all fields.");
             return;
         }
 
-        if (!emailRegex.test(cleanEmail)) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email.trim())) {
             setError("Please enter a valid email address.");
             return;
         }
@@ -31,14 +36,15 @@ function LoginPage() {
         try {
             setLoading(true);
 
-            await login(cleanEmail, password);
+            await login(email.trim(), password);
 
             navigate("/analyze", { replace: true });
-        } catch (error) {
-            switch (error.code) {
+
+        } catch (err) {
+            switch (err.code) {
                 case "auth/invalid-credential":
-                case "auth/wrong-password":
                 case "auth/user-not-found":
+                case "auth/wrong-password":
                     setError("Invalid email or password.");
                     break;
 
@@ -46,21 +52,18 @@ function LoginPage() {
                     setError("Please enter a valid email address.");
                     break;
 
-                case "auth/user-disabled":
-                    setError("This account has been disabled.");
-                    break;
-
                 case "auth/too-many-requests":
                     setError("Too many attempts. Please try again later.");
                     break;
 
                 case "auth/network-request-failed":
-                    setError("Network error. Please try again.");
+                    setError("Network error. Please check your connection.");
                     break;
 
                 default:
-                    setError("Login failed. Please try again.");
+                    setError("Unable to log in. Please try again.");
             }
+
         } finally {
             setLoading(false);
         }
@@ -68,47 +71,86 @@ function LoginPage() {
 
     return (
         <section className="page auth-page">
+
             <h1>Login</h1>
 
-            <p>Sign in to your Career Assistant AI account.</p>
+            <p>
+                Sign in to your Career Assistant AI account.
+            </p>
 
-            {error && (
-                <div className="error-message" role="alert">{error}</div>
-            )}
+            <ErrorMessage message={error} />
 
-            <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <form
+                className="auth-form"
+                onSubmit={handleLogin}
+                noValidate
+            >
+
                 <div className="form-group">
-                    <label htmlFor="email">Email</label>
+
+                    <label htmlFor="email">
+                        Email
+                    </label>
 
                     <input
-                        id="email"
                         type="email"
+                        id="email"
+                        name="email"
                         placeholder="Enter your email"
-                        autoComplete="email"
                         value={email}
-                        onChange={(event) => setEmail(event.target.value)}
+                        onChange={(event) =>
+                            setEmail(event.target.value)
+                        }
+                        autoComplete="email"
+                        disabled={loading}
                         required
                     />
+
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="password">Password</label>
+
+                    <label htmlFor="password">
+                        Password
+                    </label>
 
                     <input
-                        id="password"
                         type="password"
+                        id="password"
+                        name="password"
                         placeholder="Enter your password"
-                        autoComplete="current-password"
                         value={password}
-                        onChange={(event) => setPassword(event.target.value)}
+                        onChange={(event) =>
+                            setPassword(event.target.value)
+                        }
+                        autoComplete="current-password"
+                        disabled={loading}
                         required
                     />
+
                 </div>
 
-                <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? "Signing in..." : "Login"}</button>
+                <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={loading}
+                >
+                    {loading ? "Signing in..." : "Login"}
+                </button>
 
-                <p className="auth-footer">Don't have an account?{" "} <Link to="/register">Register</Link></p>
+                {loading && (
+                    <Loader message="Signing in..." />
+                )}
+
+                <p className="auth-footer">
+                    Don't have an account?{" "}
+                    <Link to="/register">
+                        Register
+                    </Link>
+                </p>
+
             </form>
+
         </section>
     );
 }
