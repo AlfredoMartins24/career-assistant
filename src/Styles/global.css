@@ -425,6 +425,31 @@ a {
     color: #64748b;
 }
 
+/* Save Analysis */
+
+.save-success {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    color: #166534;
+}
+
+.save-success p {
+    margin: 0 0 10px;
+}
+
+.save-success a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.save-success a:hover {
+    text-decoration: underline;
+}
+
 /* Responsive */
 
 @media (max-width: 900px) {

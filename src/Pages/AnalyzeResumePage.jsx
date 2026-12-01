@@ -1,21 +1,32 @@
 import { useState } from "react";
 import { askDeepSeek } from "../Services/deepseekService";
+import useAuth from "../Context/useAuth";
+import { addHistoryItem } from "../Services/historyService";
+import { Link } from "react-router-dom";
 
 function AnalyzeResumePage() {
+    const { user } = useAuth();
+
     const [resumeText, setResumeText] = useState("");
     const [analysisType, setAnalysisType] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [result, setResult] = useState(null);
+    const [saving, setSaving] = useState(false);
+    const [saved, setSaved] = useState(false);
+    const [saveError, setSaveError] = useState("");
 
     async function handleAnalyze(event) {
         event.preventDefault();
 
-        if (loading) return;
+        if (loading || saving) return;
 
         setLoading(true);
         setError("");
         setResult(null);
+
+        setSaved(false);
+        setSaveError("");
 
         const input = {
             resumeText: resumeText.trim(),
@@ -31,11 +42,38 @@ function AnalyzeResumePage() {
             setResult({
                 ...input,
                 analysis
-            });
+            });   
         } catch (err) {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    }
+
+    async function handleSaveAnalysis() {
+        if (saving || saved || loading || !result) {
+            return;
+        }
+
+        if (!user) {
+            setSaveError("You must be logged in.");
+            return;
+        }
+
+        setSaving(true);
+        setSaveError("");
+
+        try {
+            await addHistoryItem(
+                user.uid,
+                result
+            );
+
+            setSaved(true);
+        } catch (err) {
+            setSaveError(err.message);
+        } finally {
+            setSaving(false);
         }
     }
 
@@ -84,7 +122,7 @@ function AnalyzeResumePage() {
                         </select>
                     </div>
 
-                    <button type="submit" className="analyze-button" disabled={loading}>{loading ? "Analyzing..." : "Analyze Resume"}</button>
+                    <button type="submit" className="analyze-button" disabled={loading || saving}>{loading ? "Analyzing..." : "Analyze Resume"}</button>
 
                     {loading && (
                         <p className="analyze-loading" role="status">DeepSeek is analyzing your resume. Please wait...</p>
@@ -100,9 +138,21 @@ function AnalyzeResumePage() {
 
                     <div className="analysis-content">{result.analysis}</div>
 
-                    <button type="button" className="save-analysis-button" disabled>Save Analysis</button>
+                    {saveError && (
+                        <div className="analyze-error" role="alert">{saveError}</div>
+                    )}
 
-                    <small className="save-notice">Saving to history will be available after Firestore integration.</small>
+                    <button type="button" className="save-analysis-button" onClick={handleSaveAnalysis} disabled={saving || saved || loading}>
+                        {saving ? "Saving..." : saved ? "Analysis Saved" : "Save Analysis"}
+                    </button>
+
+                    {saved && (
+                        <div className="save-success" role="status">
+                            <p>Analysis saved successfully!</p>
+
+                            <Link to="/history">View History</Link>
+                        </div>
+                    )}
                 </div>
             )}
         </section>
