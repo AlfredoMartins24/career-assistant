@@ -7,6 +7,7 @@ import { addHistoryItem } from "../Services/historyService.js";
 
 import Loader from "../Components/Loader.jsx";
 import ErrorMessage from "../Components/ErrorMessage.jsx";
+import AnalysisResultBox from "../Components/AnalysisResultBox.jsx";
 
 function AnalyzeResumePage() {
     const { user } = useAuth();
@@ -218,9 +219,7 @@ function AnalyzeResumePage() {
                         {result.analysisType}
                     </p>
 
-                    <div className="analysis-content">
-                        {result.analysis}
-                    </div>
+                    <AnalysisResultBox analysis={result.analysis} />
 
                     <ErrorMessage message={saveError} />
 

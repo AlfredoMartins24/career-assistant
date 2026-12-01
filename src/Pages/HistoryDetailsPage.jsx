@@ -10,6 +10,7 @@ import {
 
 import Loader from "../Components/Loader.jsx";
 import ErrorMessage from "../Components/ErrorMessage.jsx";
+import AnalysisResultBox from "../Components/AnalysisResultBox.jsx";
 
 function HistoryDetailsPage() {
     const { id } = useParams();
@@ -191,142 +192,140 @@ function HistoryDetailsPage() {
                 {!loading && !error && item &&
                     user && item.uid === user.uid && (
 
-                    <>
+                        <>
 
-                        <div className="details-title-section">
+                            <div className="details-title-section">
 
-                            <h2>Title</h2>
+                                <h2>Title</h2>
 
-                            {!editing ? (
+                                {!editing ? (
 
-                                <div className="details-title-row">
+                                    <div className="details-title-row">
 
-                                    <h3>{item.title}</h3>
-
-                                    <button
-                                        type="button"
-                                        className="details-edit-button"
-                                        onClick={handleEdit}
-                                    >
-                                        Edit Title
-                                    </button>
-
-                                </div>
-
-                            ) : (
-
-                                <form
-                                    className="details-edit-form"
-                                    onSubmit={handleUpdate}
-                                    noValidate
-                                >
-
-                                    <label htmlFor="title">
-                                        Edit Title
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="title"
-                                        name="title"
-                                        value={title}
-                                        onChange={(event) =>
-                                            setTitle(event.target.value)
-                                        }
-                                        maxLength={100}
-                                        disabled={saving}
-                                        required
-                                    />
-
-                                    <p className="details-character-count">
-                                        {title.length}/100 characters
-                                    </p>
-
-                                    <ErrorMessage message={saveError} />
-
-                                    <div className="details-actions">
-
-                                        <button
-                                            type="submit"
-                                            className="details-save-button"
-                                            disabled={saving}
-                                        >
-                                            {saving
-                                                ? "Saving..."
-                                                : "Save Changes"}
-                                        </button>
+                                        <h3>{item.title}</h3>
 
                                         <button
                                             type="button"
-                                            className="details-cancel-button"
-                                            onClick={handleCancel}
-                                            disabled={saving}
+                                            className="details-edit-button"
+                                            onClick={handleEdit}
                                         >
-                                            Cancel
+                                            Edit Title
                                         </button>
 
                                     </div>
 
-                                    {saving && (
-                                        <Loader message="Saving your changes..." />
-                                    )}
+                                ) : (
 
-                                </form>
+                                    <form
+                                        className="details-edit-form"
+                                        onSubmit={handleUpdate}
+                                        noValidate
+                                    >
 
-                            )}
+                                        <label htmlFor="title">
+                                            Edit Title
+                                        </label>
 
-                            {success && (
-                                <div
-                                    className="details-success"
-                                    role="status"
-                                >
-                                    {success}
+                                        <input
+                                            type="text"
+                                            id="title"
+                                            name="title"
+                                            value={title}
+                                            onChange={(event) =>
+                                                setTitle(event.target.value)
+                                            }
+                                            maxLength={100}
+                                            disabled={saving}
+                                            required
+                                        />
+
+                                        <p className="details-character-count">
+                                            {title.length}/100 characters
+                                        </p>
+
+                                        <ErrorMessage message={saveError} />
+
+                                        <div className="details-actions">
+
+                                            <button
+                                                type="submit"
+                                                className="details-save-button"
+                                                disabled={saving}
+                                            >
+                                                {saving
+                                                    ? "Saving..."
+                                                    : "Save Changes"}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                className="details-cancel-button"
+                                                onClick={handleCancel}
+                                                disabled={saving}
+                                            >
+                                                Cancel
+                                            </button>
+
+                                        </div>
+
+                                        {saving && (
+                                            <Loader message="Saving your changes..." />
+                                        )}
+
+                                    </form>
+
+                                )}
+
+                                {success && (
+                                    <div
+                                        className="details-success"
+                                        role="status"
+                                    >
+                                        {success}
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <div className="details-metadata">
+
+                                <p>
+                                    <strong>Analysis Type:</strong>{" "}
+                                    {item.analysisType}
+                                </p>
+
+                                <p>
+                                    <strong>Created at:</strong>{" "}
+                                    {item.createdAt?.toDate
+                                        ? item.createdAt
+                                            .toDate()
+                                            .toLocaleString()
+                                        : "Not available"}
+                                </p>
+
+                            </div>
+
+                            <div className="details-section">
+
+                                <h2>Original Resume</h2>
+
+                                <div className="details-content">
+                                    {item.resumeText}
                                 </div>
-                            )}
 
-                        </div>
-
-                        <div className="details-metadata">
-
-                            <p>
-                                <strong>Analysis Type:</strong>{" "}
-                                {item.analysisType}
-                            </p>
-
-                            <p>
-                                <strong>Created at:</strong>{" "}
-                                {item.createdAt?.toDate
-                                    ? item.createdAt
-                                        .toDate()
-                                        .toLocaleString()
-                                    : "Not available"}
-                            </p>
-
-                        </div>
-
-                        <div className="details-section">
-
-                            <h2>Original Resume</h2>
-
-                            <div className="details-content">
-                                {item.resumeText}
                             </div>
 
-                        </div>
+                            <div className="details-section">
 
-                        <div className="details-section">
+                                <h2>Analysis Result</h2>
 
-                            <h2>Analysis Result</h2>
+                                <AnalysisResultBox analysis={item.analysis} />
 
-                            <div className="details-content">
-                                {item.analysis}
                             </div>
 
-                        </div>
+                        </>
 
-                    </>
-
-                )}
+                    )}
 
             </div>
 
